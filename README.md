@@ -2,7 +2,7 @@ The United States has almost stopped adding species to the Endangered Species Ac
 
 ## What stands out
 
-- **Listings come in waves.** US listings ran at about 65 a year in the 1990s, fell to about 10 a year in the 2000s (one each in 2003, 2007 and 2008), and rose again to about 37 a year in the 2010s, with 87 in 2013 alone.
+- **Listings come in waves.** US listings ran at about 65 a year in the 1990s, fell to about 10 a year in the 2000s (one each in 2003, 2007 and 2008), and rose again to about 37 a year in the 2010s, with 89 in 2013 alone.
 - **Plants make up over half.** Of the 1,680 listed US entities, 892 are flowering plants, ahead of fishes (167), mammals (99) and clams (96). Three in four are listed as endangered rather than threatened.
 - **Few species have left the list.** 85 have been removed after recovering, among them the bald eagle, and 32 because they went extinct.
 - **The Act also covers foreign species**: about 700 listed entities live only outside the US, mainly to control trade and imports.
