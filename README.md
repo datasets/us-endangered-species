@@ -1,4 +1,4 @@
-The United States has almost stopped adding species to the Endangered Species Act. After waves of listings, 655 US species in the 1990s and 371 in the 2010s, it listed two in January 2025 and three since, all in August 2026. This dataset lists every animal and plant entity currently protected under the Act, about 2,400 (1,680 of them found in the US), with its status, the date it was first listed, its species group and range, plus the species removed after recovery or extinction, from the US Fish and Wildlife Service.
+The United States has almost stopped adding species to the Endangered Species Act. After waves of listings, 655 US species in the 1990s and 371 in the 2010s, it listed two in January 2025 and three since, all in August 2026. This dataset lists every animal and plant entity currently listed as endangered or threatened under the Act, about 2,400 (1,680 of them found in the US), with its status, the date it was first listed, its species group and range, plus the species removed after recovery or extinction, from the US Fish and Wildlife Service.
 
 ## What stands out
 
@@ -12,7 +12,7 @@ The United States has almost stopped adding species to the Endangered Species Ac
 - `data/listings-by-year.csv`: currently listed entities by the year they were first listed, 1967 to 2026, US and foreign.
 - `data/species.csv`: one row per listed or delisted entity (about 2,500), with common and scientific name, status (endangered, threatened, delisted after recovery or extinction), date first listed, the population covered, species group, range and a link to its ECOS page.
 
-The Act lists "entities": a whole species, a subspecies, or a distinct population, so one species can appear several times with different statuses (the gray wolf has endangered, threatened and delisted populations). The counts by year cover entities still listed today, so earlier years leave out species since delisted; they are by the date first listed, not when a status changed. ECOS gives no delisting dates in this export. Species proposed for listing, candidates and experimental populations are left out.
+The Act lists "entities": a whole species, a subspecies, or a distinct population, so one species can appear several times with different statuses (the gray wolf has endangered, threatened and delisted populations). The counts by year cover entities still listed today, so earlier years leave out species since delisted; they are by the date the entity was first listed, not when its status changed. ECOS gives no delisting dates in this export. Species proposed for listing, candidates, experimental populations and "similarity of appearance" listings (such as the American alligator, protected because it looks like listed crocodilians) are left out.
 
 ## Source and licence
 
