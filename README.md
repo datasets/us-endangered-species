@@ -1,4 +1,4 @@
-The United States has almost stopped adding species to the Endangered Species Act. After waves of listings, 655 US species in the 1990s and 371 in the 2010s, it listed two in January 2025 and three since, all in August 2026. This dataset lists every animal and plant entity currently listed as endangered or threatened under the Act, about 2,400 (1,680 of them found in the US), with its status, the date it was first listed, its species group and range, plus the species removed after recovery or extinction, from the US Fish and Wildlife Service.
+The United States has almost stopped adding species to the Endangered Species Act. After waves of listings, 655 of today's listed species added in the 1990s and 371 in the 2010s, it listed two in January 2025 and three since, all in August 2026. This dataset lists every animal and plant entity currently listed as endangered or threatened under the Act, about 2,400 (1,680 of them found in the US), with its status, the date it was first listed, its species group and range, plus the species removed after recovery or extinction, from the US Fish and Wildlife Service.
 
 ## What stands out
 
