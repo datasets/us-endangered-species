@@ -1,0 +1,216 @@
+{
+  "name": "us-endangered-species",
+  "title": "US Endangered Species Act Listings: Every Listed Species since 1967",
+  "description": "Every animal and plant listed under the US Endangered Species Act, about 2,400 entities (1,680 found in the US), with status, date first listed, species group and range, plus species delisted after recovery or extinction. Listings came in waves, 655 US species in the 1990s and 371 in the 2010s, but have almost stopped: since January 2025 only three US species have been added, all in August 2026. From the US Fish and Wildlife Service, updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "endangered species",
+    "Endangered Species Act",
+    "threatened species",
+    "biodiversity",
+    "US Fish and Wildlife Service",
+    "ECOS",
+    "extinction",
+    "conservation",
+    "wildlife"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (US Fish and Wildlife Service): public domain in the United States.",
+      "path": "https://www.fws.gov/policy-and-regulations"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Fish and Wildlife Service, Environmental Conservation Online System (ECOS), species report export",
+      "path": "https://ecos.fws.gov/ecp/report/species"
+    },
+    {
+      "title": "ECOS pull-report export used by the build (columns: common and scientific name, ESA status, listing date, entity, species group, foreign or domestic)",
+      "path": "https://ecos.fws.gov/ecp/pullreports/catalog/species/report/species/export?format=csv&distinct=true&columns=%2Fspecies%40cn%2Csn%2Cstatus%2Clisting_date%2Cdesc%2Cgn%2Ccountry"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 60,
+    "gate": {
+      "resources": {
+        "species": {
+          "minRows": 2300
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "listings-by-year",
+      "path": "data/listings-by-year.csv",
+      "title": "Currently listed species by year first listed, US and foreign",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of first listing."
+          },
+          {
+            "name": "us_species",
+            "type": "integer",
+            "description": "Currently listed entities found in the US (domestic, or both domestic and foreign) first listed that year."
+          },
+          {
+            "name": "foreign_species",
+            "type": "integer",
+            "description": "Currently listed entities found only outside the US first listed that year."
+          },
+          {
+            "name": "total",
+            "type": "integer",
+            "description": "All currently listed entities first listed that year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "species",
+      "path": "data/species.csv",
+      "title": "Every listed and delisted species entity, one row per entity",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "common_name",
+            "type": "string",
+            "description": "Common name."
+          },
+          {
+            "name": "scientific_name",
+            "type": "string",
+            "description": "Scientific name."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "endangered, threatened, delisted-recovered (removed after recovery) or delisted-extinct (removed as extinct).",
+            "constraints": {
+              "enum": [
+                "endangered",
+                "threatened",
+                "delisted-recovered",
+                "delisted-extinct"
+              ]
+            }
+          },
+          {
+            "name": "listing_date",
+            "type": "date",
+            "description": "Date the entity was first listed under the ESA, as ECOS gives it; blank for a few."
+          },
+          {
+            "name": "entity",
+            "type": "string",
+            "description": "Listed entity: 'Wherever found', or the population or area the listing covers (a species can have several listed populations with different statuses)."
+          },
+          {
+            "name": "species_group",
+            "type": "string",
+            "description": "ECOS species group (Mammals, Birds, Fishes, Flowering Plants, Clams, Insects, ...)."
+          },
+          {
+            "name": "range",
+            "type": "string",
+            "description": "domestic (US), foreign, or both domestic and foreign.",
+            "constraints": {
+              "enum": [
+                "domestic",
+                "foreign",
+                "both domestic and foreign"
+              ]
+            }
+          },
+          {
+            "name": "ecos_url",
+            "type": "string",
+            "description": "The species' ECOS page."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "us-listings",
+      "title": "The US listed 655 species in the 1990s; since January 2025 it has listed three",
+      "description": "US species currently listed under the Endangered Species Act, by year first listed, 1967-2026.",
+      "resources": [
+        "listings-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.us_species)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#15803d"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1966,
+                2027
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "US species listed"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "title": "US species listed"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
