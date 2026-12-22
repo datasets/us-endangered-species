@@ -19,15 +19,30 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
 URL = "https://ecos.fws.gov/ecp/pullreports/catalog/species/report/species/export?" + urllib.parse.urlencode({
     "format": "csv", "distinct": "true", "columns": "/species@cn,sn,status,listing_date,desc,gn,country",
-    "sort": "/species@listing_date asc"})
+    "sort": "/species@sn asc"})
 KEEP = {"Endangered": "endangered", "Threatened": "threatened", "Recovery": "delisted-recovered", "Extinction": "delisted-extinct"}
 
 
+def fetch():
+    """The whole report. Since December 2026 the export returns at most 500 rows a request, so page with
+    `offset` until a page comes back empty; a repeated row means the server ignored the offset or reordered."""
+    raw, seen = [], set()
+    while True:
+        req = urllib.request.Request(f"{URL}&offset={len(raw)}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            page = list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig"))))
+        if not page:
+            return raw
+        for row in page:
+            key = tuple(row.values())
+            if key in seen:
+                sys.exit(f"repeated row at offset {len(raw)}: {key[:3]}; paging is not working")
+            seen.add(key)
+        raw += page
+
+
 def main():
-    req = urllib.request.Request(URL, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        text = r.read().decode("utf-8-sig")
-    raw = list(csv.DictReader(io.StringIO(text)))
+    raw = fetch()
     need = {"Common Name", "Scientific Name", "Scientific Name_url", "ESA Listing Status", "ESA Listing Date", "Entity Description", "Species Group", "Foreign or Domestic"}
     if len(raw) < 9000 or not need <= set(raw[0]):
         sys.exit(f"unexpected response: {len(raw)} rows, columns {list(raw[0]) if raw else None}")
