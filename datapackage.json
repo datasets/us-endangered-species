@@ -1,7 +1,7 @@
 {
   "name": "us-endangered-species",
   "title": "US Endangered Species Act Listings: Every Listed Species since 1967",
-  "description": "Only three of the US species now on the endangered list were added after February 2025, against 655 in the 1990s. Every animal and plant listed under the US Endangered Species Act since 1967, with status, date and range.",
+  "description": "The US added about 65 of today's listed species a year in the 1990s; since February 2025 it has added three in total. Every animal and plant now listed under the Endangered Species Act, plus those removed as recovered or extinct.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -150,8 +150,8 @@
   "views": [
     {
       "name": "us-listings",
-      "title": "The US listed 655 of today's US species in the 1990s; since February 2025 it has listed three",
-      "description": "US species currently listed under the Endangered Species Act, by year first listed, 1967-2026.",
+      "title": "The US listed about 65 species a year in the 1990s; since February 2025 it has listed three in total",
+      "description": "US species now listed under the Endangered Species Act, by the year each was first listed, 1967 to 2026. A few with no listing date are left out.",
       "resources": [
         "listings-by-year"
       ],
